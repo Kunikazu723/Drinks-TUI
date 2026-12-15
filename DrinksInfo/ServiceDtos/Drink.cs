@@ -8,5 +8,5 @@ internal record class Drink(
     string Alcohol,
     string Instructions,
     List<(string Ingredient, string Measure)> Ingredients,
-    Uri? ImageUrl
+    string ImageUrl
     );

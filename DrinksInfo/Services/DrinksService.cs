@@ -37,18 +37,19 @@ internal class DrinksService
 
     internal async Task<Drink?> GetDrinkDetailsByIdAsync(int drinkId)
     {
+        var notAvailable = "N/A";
         var drinksResponse = await _httpClient.GetFromJsonAsync<DrinksReponse<Dictionary<string, string>>>($"lookup.php?i={drinkId}");
         if (drinksResponse is null)
             return null;
         var plainDrink = drinksResponse.Objects[0];
         var mappedDrink = new Drink(
             Id: drinkId,
-            Name: plainDrink["strDrink"],
-            Category: plainDrink["strCategory"],
-            IBA: plainDrink["strIBA"],
-            Alcohol: plainDrink["strAlcoholic"],
-            Instructions: plainDrink["strInstructions"],
-            ImageUrl: null,
+            Name: plainDrink["strDrink"] ?? notAvailable,
+            Category: plainDrink["strCategory"] ?? notAvailable,
+            IBA: plainDrink["strIBA"] ?? notAvailable,
+            Alcohol: plainDrink["strAlcoholic"] ?? notAvailable,
+            Instructions: plainDrink["strInstructions"] ?? notAvailable,
+            ImageUrl: plainDrink["strImageSource"] ?? notAvailable,
             Ingredients: new List<(string, string)>()
             );
         for (int i = 1; i <= 15; i++)
