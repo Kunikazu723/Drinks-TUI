@@ -1,0 +1,30 @@
+﻿using Dapper;
+using DrinksInfo.Models;
+using Microsoft.Data.Sqlite;
+using System.Collections.ObjectModel;
+
+namespace DrinksInfo.Daos;
+
+internal class FavoriteDrinksDao
+{
+    private readonly string _connectionString;
+
+    internal FavoriteDrinksDao(string connectionString)
+    {
+        _connectionString = connectionString;
+    }
+
+    internal int InsertItem(FavoriteDrinksModel item)
+    {
+        var sql = @"INSERT INTO FavoriteDrinks (ApiId, Name, CreatedAt) VALUES (@ApiId, @Name, @CreatedAt)";
+        using var connection = new SqliteConnection(_connectionString);
+        return connection.Execute(sql, item);
+    }
+
+    internal List<FavoriteDrinksModel> GetAllItems()
+    {
+        var sql = @"SELECT * FROM FavoriteDrinks";
+        using var connectin = new SqliteConnection(_connectionString);
+        return connectin.Query<FavoriteDrinksModel>(sql).AsList();
+    }
+}
