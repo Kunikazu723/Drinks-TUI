@@ -48,6 +48,8 @@ internal class UserInterface
                 return;
             }
 
+
+
             AnsiConsole.MarkupLine($"Drink: {drinkDetails.Name}");
             AnsiConsole.MarkupLine($"Category: {drinkDetails.Category}");
             AnsiConsole.MarkupLine($"IBA: {drinkDetails.IBA}");
@@ -59,7 +61,7 @@ internal class UserInterface
                 AnsiConsole.MarkupLine($"\t{Ingredient}: {Measure}");
             }
             AnsiConsole.MarkupLine($"Instructions: \n\t{drinkDetails.Instructions}");
-            Console.ReadKey();
+            Intermission();
         }
     }
 
@@ -98,5 +100,11 @@ internal class UserInterface
     private void DisplayMessage(string message, Style style)
     {
         AnsiConsole.Write(new Text(message, style));
+    }
+
+    private void Intermission()
+    {
+        AnsiConsole.Write(new Text("Press Any Key to Continue", new Style(foreground: Color.Grey)));
+        Console.ReadKey();
     }
 }
