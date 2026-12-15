@@ -33,7 +33,7 @@ internal class UserInterface
 
             AnsiConsole.MarkupLine($"[yellow]Drinks of the category {categoryChoice}[/]");
             var drinksSummaries = await _service.GetDrinksSummariesByCategoryAsync(categoryChoice);
-            if (drinksSummaries is null)
+            if (drinksSummaries.Count == 0)
             {
                 DisplayMessage("Drinks names are not available", ErrorStyle);
                 return;
@@ -78,8 +78,8 @@ internal class UserInterface
     private async Task<string?> PromptForCategory(string exitOption)
     {
 
-        List<string>? availableCategories = await _service.GetCategoriesNamesAsync();
-        if (availableCategories is null)
+        List<string> availableCategories = await _service.GetCategoriesNamesAsync();
+        if (availableCategories.Count == 0)
         {
             DisplayMessage("Categories not available", ErrorStyle);
             return null;

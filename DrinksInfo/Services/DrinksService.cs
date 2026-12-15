@@ -13,12 +13,12 @@ internal class DrinksService
         _httpClient = httpClient;
     }
 
-    internal async Task<List<string>?> GetCategoriesNamesAsync()
+    internal async Task<List<string>> GetCategoriesNamesAsync()
     {
-        var drinksResponse = await _httpClient.GetFromJsonAsync<DrinksReponse<Category>>("https://www.thecocktaildb.com/api/json/v1/1/list.php?c=list");
+        var drinksResponse = await _httpClient.GetFromJsonAsync<DrinksReponse<Category>>("list.php?c=list");
         if (drinksResponse is null)
         {
-            return null;
+            return new();
         }
 
         return drinksResponse.Objects
@@ -26,18 +26,18 @@ internal class DrinksService
             .ToList();
     }
 
-    internal async Task<List<DrinkSummary>?> GetDrinksSummariesByCategoryAsync(string categoryName)
+    internal async Task<List<DrinkSummary>> GetDrinksSummariesByCategoryAsync(string categoryName)
     {
-        var drinksResponse = await _httpClient.GetFromJsonAsync<DrinksReponse<DrinkSummary>>($"https://www.thecocktaildb.com/api/json/v1/1/filter.php?c={Uri.EscapeDataString(categoryName)}");
+        var drinksResponse = await _httpClient.GetFromJsonAsync<DrinksReponse<DrinkSummary>>($"filter.php?c={Uri.EscapeDataString(categoryName)}");
         if (drinksResponse is null)
-            return null;
+            return new();
 
         return drinksResponse.Objects;
     }
 
     internal async Task<Drink?> GetDrinkDetailsByIdAsync(int drinkId)
     {
-        var drinksResponse = await _httpClient.GetFromJsonAsync<DrinksReponse<Dictionary<string, string>>>($"https://www.thecocktaildb.com/api/json/v1/1/lookup.php?i={drinkId}");
+        var drinksResponse = await _httpClient.GetFromJsonAsync<DrinksReponse<Dictionary<string, string>>>($"lookup.php?i={drinkId}");
         if (drinksResponse is null)
             return null;
         var plainDrink = drinksResponse.Objects[0];
