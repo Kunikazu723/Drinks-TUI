@@ -19,6 +19,11 @@ internal class UserInterface
 
     internal async Task Run()
     {
+        await GetDrinkInfo();
+    }
+
+    private async Task GetDrinkInfo()
+    {
         var exitOption = "EXIT";
         while (true)
         {
