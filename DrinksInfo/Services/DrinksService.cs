@@ -15,7 +15,7 @@ internal class DrinksService
 
     internal async Task<List<string>> GetCategoriesNamesAsync()
     {
-        var drinksResponse = await _httpClient.GetFromJsonAsync<DrinksReponse<Category>>("list.php?c=list");
+        var drinksResponse = await _httpClient.GetFromJsonAsync<DrinksReponseDto<CategoryDto>>("list.php?c=list");
         if (drinksResponse is null)
         {
             return new();
@@ -26,23 +26,23 @@ internal class DrinksService
             .ToList();
     }
 
-    internal async Task<List<DrinkSummary>> GetDrinksSummariesByCategoryAsync(string categoryName)
+    internal async Task<List<DrinkSummaryDto>> GetDrinksSummariesByCategoryAsync(string categoryName)
     {
-        var drinksResponse = await _httpClient.GetFromJsonAsync<DrinksReponse<DrinkSummary>>($"filter.php?c={Uri.EscapeDataString(categoryName)}");
+        var drinksResponse = await _httpClient.GetFromJsonAsync<DrinksReponseDto<DrinkSummaryDto>>($"filter.php?c={Uri.EscapeDataString(categoryName)}");
         if (drinksResponse is null)
             return new();
 
         return drinksResponse.Objects;
     }
 
-    internal async Task<Drink?> GetDrinkDetailsByIdAsync(int drinkId)
+    internal async Task<DrinkDetailsDto?> GetDrinkDetailsByIdAsync(int drinkId)
     {
         var notAvailable = "N/A";
-        var drinksResponse = await _httpClient.GetFromJsonAsync<DrinksReponse<Dictionary<string, string>>>($"lookup.php?i={drinkId}");
+        var drinksResponse = await _httpClient.GetFromJsonAsync<DrinksReponseDto<Dictionary<string, string>>>($"lookup.php?i={drinkId}");
         if (drinksResponse is null)
             return null;
         var plainDrink = drinksResponse.Objects[0];
-        var mappedDrink = new Drink(
+        var mappedDrink = new DrinkDetailsDto(
             Id: drinkId,
             Name: plainDrink["strDrink"] ?? notAvailable,
             Category: plainDrink["strCategory"] ?? notAvailable,

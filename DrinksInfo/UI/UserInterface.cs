@@ -44,9 +44,9 @@ internal class UserInterface
                 return;
             }
 
-            DrinkSummary chosenDrink = PromptForDrink(drinksSummaries);
+            DrinkSummaryDto chosenDrink = PromptForDrink(drinksSummaries);
 
-            Drink? drinkDetails = await _service.GetDrinkDetailsByIdAsync(chosenDrink.Id);
+            DrinkDetailsDto? drinkDetails = await _service.GetDrinkDetailsByIdAsync(chosenDrink.Id);
             if (drinkDetails is null)
             {
                 DisplayMessage($"Drink details for {chosenDrink.Name} is not available", ErrorStyle);
@@ -70,10 +70,10 @@ internal class UserInterface
         }
     }
 
-    private DrinkSummary PromptForDrink(List<DrinkSummary> drinkChoices)
+    private DrinkSummaryDto PromptForDrink(List<DrinkSummaryDto> drinkChoices)
     {
         return AnsiConsole.Prompt(
-            new SelectionPrompt<DrinkSummary>()
+            new SelectionPrompt<DrinkSummaryDto>()
             .Title("Select Drink")
             .PageSize(20)
             .EnableSearch()

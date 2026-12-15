@@ -2,6 +2,6 @@
 
 namespace DrinksInfo.ApiDtos;
 
-internal record class Category(
+internal record class CategoryDto(
     [property: JsonPropertyName("strCategory")] string Name
     );

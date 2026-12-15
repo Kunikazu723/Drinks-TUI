@@ -1,6 +1,6 @@
 ﻿namespace DrinksInfo.ServiceDtos;
 
-internal record class Drink(
+internal record class DrinkDetailsDto(
     int Id,
     string Name,
     string Category,
