@@ -1,7 +1,9 @@
 ﻿using DrinksInfo.ApiDtos;
 using DrinksInfo.ServiceDtos;
 using DrinksInfo.Services;
+using DrinksInfo.UI.Enums;
 using Spectre.Console;
+using static DrinksInfo.UI.Enums.UserInterfaceEnums;
 
 namespace DrinksInfo.UI;
 
@@ -17,9 +19,35 @@ internal class UserInterface
         _service = service;
     }
 
+    private MainMenuOptions GetUserOption()
+    {
+        return AnsiConsole.Prompt(
+            new SelectionPrompt<MainMenuOptions>()
+            .Title("What do you want to do?")
+            .AddChoices(Enum.GetValues<MainMenuOptions>())
+            .UseConverter(UserInterfaceEnums.GetLabel));
+    }
+
     internal async Task Run()
     {
-        await GetDrinkInfo();
+        var option = GetUserOption();
+        switch (option)
+        {
+            case MainMenuOptions.FavoriteDrinks:
+                break;
+            case MainMenuOptions.LookUpDrink:
+                await GetDrinkInfo();
+                break;
+            case MainMenuOptions.PopularDrinks:
+                break;
+            case MainMenuOptions.PreviouslyViewedDrinks:
+                break;
+            case MainMenuOptions.Exit:
+                break;
+            default:
+                break;
+        }
+
     }
 
     private async Task GetDrinkInfo()
