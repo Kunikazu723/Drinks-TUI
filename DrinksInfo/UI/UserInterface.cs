@@ -1,0 +1,102 @@
+﻿using DrinksInfo.ApiDtos;
+using DrinksInfo.ServiceDtos;
+using DrinksInfo.Services;
+using Spectre.Console;
+
+namespace DrinksInfo.UI;
+
+internal class UserInterface
+{
+    private readonly Style ErrorStyle = new Style(
+        foreground: Color.Red,
+        decoration: Decoration.Bold
+        );
+    private readonly DrinksService _service;
+    public UserInterface(DrinksService service)
+    {
+        _service = service;
+    }
+
+    internal async Task Run()
+    {
+        var exitOption = "EXIT";
+        while (true)
+        {
+            Console.Clear();
+            var categoryChoice = await PromptForCategory(exitOption);
+            if (categoryChoice is null)
+            {
+                continue;
+            }
+            if (categoryChoice == exitOption)
+                return;
+
+            AnsiConsole.MarkupLine($"[yellow]Drinks of the category {categoryChoice}[/]");
+            var drinksSummaries = await _service.GetDrinksSummariesByCategoryAsync(categoryChoice);
+            if (drinksSummaries is null)
+            {
+                DisplayMessage("Drinks names are not available", ErrorStyle);
+                return;
+            }
+
+            DrinkSummary chosenDrink = PromptForDrink(drinksSummaries);
+
+            Drink? drinkDetails = await _service.GetDrinkDetailsByIdAsync(chosenDrink.Id);
+            if (drinkDetails is null)
+            {
+                DisplayMessage($"Drink details for {chosenDrink.Name} is not available", ErrorStyle);
+                return;
+            }
+
+            AnsiConsole.MarkupLine($"Drink: {drinkDetails.Name}");
+            AnsiConsole.MarkupLine($"Category: {drinkDetails.Category}");
+            AnsiConsole.MarkupLine($"IBA: {drinkDetails.IBA}");
+            AnsiConsole.MarkupLine($"Alcohol Category: {drinkDetails.Alcohol}");
+
+            AnsiConsole.MarkupLine($"Ingredients: ");
+            foreach ((string Ingredient, string Measure) in drinkDetails.Ingredients)
+            {
+                AnsiConsole.MarkupLine($"\t{Ingredient}: {Measure}");
+            }
+            AnsiConsole.MarkupLine($"Instructions: \n\t{drinkDetails.Instructions}");
+            Console.ReadKey();
+        }
+    }
+
+    private DrinkSummary PromptForDrink(List<DrinkSummary> drinkChoices)
+    {
+        return AnsiConsole.Prompt(
+            new SelectionPrompt<DrinkSummary>()
+            .Title("Select Drink")
+            .PageSize(20)
+            .EnableSearch()
+            .SearchPlaceholderText("Type to seach Drink")
+            .AddChoices(drinkChoices)
+            .UseConverter(drink => drink.Name));
+    }
+
+    private async Task<string?> PromptForCategory(string exitOption)
+    {
+
+        List<string>? availableCategories = await _service.GetCategoriesNamesAsync();
+        if (availableCategories is null)
+        {
+            DisplayMessage("Categories not available", ErrorStyle);
+            return null;
+        }
+
+        availableCategories.Add(exitOption);
+        return AnsiConsole.Prompt(
+            new SelectionPrompt<string>()
+                .Title("Select a category")
+                .PageSize(20)
+                .EnableSearch()
+                .SearchPlaceholderText("Type to search categories")
+                .AddChoices(availableCategories));
+    }
+
+    private void DisplayMessage(string message, Style style)
+    {
+        AnsiConsole.Write(new Text(message, style));
+    }
+}
