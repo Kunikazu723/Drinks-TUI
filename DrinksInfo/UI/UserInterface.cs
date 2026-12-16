@@ -121,10 +121,28 @@ internal class UserInterface
 
 
 
-            AnsiConsole.MarkupLine($"Drink: {drinkDetails.Name}");
-            AnsiConsole.MarkupLine($"Category: {drinkDetails.Category}");
-            AnsiConsole.MarkupLine($"IBA: {drinkDetails.IBA}");
-            AnsiConsole.MarkupLine($"Alcohol Category: {drinkDetails.Alcohol}");
+    private void AddDrinkToFavorites(DrinkSummaryDto drink)
+    {
+        var drinkModel = new FavoriteDrinksModel()
+        {
+            ApiId = drink.Id,
+            Name = drink.Name,
+            CreatedAt = DateTime.Now,
+        };
+
+        var affectedRows = _favoriteDrinksDao.InsertItem(drinkModel);
+        if (affectedRows == 0)
+        {
+            DisplayMessage("Something went wrong. Drink was not added to favorites", ErrorStyle);
+        }
+    }
+
+    private void DisplayDrinkDetails(DrinkDetailsDto drink)
+    {
+        AnsiConsole.MarkupLine($"Drink: {drink.Name}");
+        AnsiConsole.MarkupLine($"Category: {drink.Category}");
+        AnsiConsole.MarkupLine($"IBA: {drink.IBA}");
+        AnsiConsole.MarkupLine($"Alcohol Category: {drink.Alcohol}");
 
             AnsiConsole.MarkupLine($"Ingredients: ");
             foreach ((string Ingredient, string Measure) in drinkDetails.Ingredients)
