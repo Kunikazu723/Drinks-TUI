@@ -29,8 +29,6 @@ internal class BrowseDrinksFlow
             _display.Message("No categories available", Styles.Error);
             return;
         }
-        if (categoryChoice == _prompts.ExitOption)
-            return;
 
         var drinksSummaries = await _drinksService.GetDrinksSummariesByCategoryAsync(categoryChoice);
         if (drinksSummaries.Count == 0)
