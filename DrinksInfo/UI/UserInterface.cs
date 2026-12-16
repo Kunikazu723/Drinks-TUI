@@ -43,10 +43,15 @@ internal class UserInterface
             case MainMenuOptions.PreviouslyViewedDrinks:
                 break;
             case MainMenuOptions.Exit:
-                break;
+                return;
             default:
                 break;
         }
+
+    }
+
+    private void FavoriteDrinks()
+    {
 
     }
 
