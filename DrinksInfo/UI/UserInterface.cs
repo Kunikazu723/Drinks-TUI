@@ -148,11 +148,11 @@ internal class UserInterface
 
         try
         {
-        var affectedRows = _favoriteDrinksDao.InsertItem(drinkModel);
-        if (affectedRows == 0)
-        {
-            DisplayMessage("Something went wrong. Drink was not added to favorites", ErrorStyle);
-        }
+            var affectedRows = _favoriteDrinksDao.InsertItem(drinkModel);
+            if (affectedRows == 0)
+            {
+                DisplayMessage("Something went wrong. Drink was not added to favorites", ErrorStyle);
+            }
             else
             {
                 DisplayMessage($"Drink {drink.Name} successfully added to Favorites list!", SuccessStyle);
@@ -169,7 +169,7 @@ internal class UserInterface
             else
             {
                 message = "Database Error";
-    }
+            }
             DisplayMessage(message, ErrorStyle);
         }
     }
