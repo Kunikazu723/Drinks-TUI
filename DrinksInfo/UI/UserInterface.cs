@@ -1,5 +1,4 @@
-﻿using DrinksInfo.UI.Enums;
-using DrinksInfo.UI.Workflows;
+﻿using DrinksInfo.UI.Workflows;
 using Spectre.Console;
 using static DrinksInfo.UI.Enums.UserInterfaceEnums;
 

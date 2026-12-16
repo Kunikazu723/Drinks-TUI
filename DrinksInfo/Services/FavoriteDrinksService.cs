@@ -1,6 +1,5 @@
 ﻿using DrinksInfo.Daos;
 using DrinksInfo.Daos.Models;
-using DrinksInfo.Models;
 using DrinksInfo.Services.ApiDtos;
 using Microsoft.Data.Sqlite;
 
