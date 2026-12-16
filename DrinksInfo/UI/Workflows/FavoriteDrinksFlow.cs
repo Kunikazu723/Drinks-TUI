@@ -42,8 +42,8 @@ internal class FavoriteDrinksFlow
         var removeFromFavorites = _prompts.ConfirmationPrompt("Remove from favorites?", _display.PromptStyle);
         if (removeFromFavorites)
         {
-            int rowsAffected = _favoriteDrinksDao.DeleteItemById(choice.Id);
-            if (rowsAffected > 0)
+            
+            if (_favoriteDrinksDao.DeleteItemById(choice.Id))
             {
                 _display.Message($"Successfully removed {choice.Name} from Favorites list", _display.SuccessStyle);
             }

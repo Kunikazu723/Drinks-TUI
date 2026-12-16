@@ -26,10 +26,10 @@ internal class FavoriteDrinksDao
         return connectin.Query<FavoriteDrinksModel>(sql).AsList();
     }
 
-    internal int DeleteItemById(long id)
+    internal bool DeleteItemById(long id)
     {
         var sql = @"DELETE FROM FavoriteDrinks WHERE Id = @Id";
         using var con = new SqliteConnection(_connectionString);
-        return con.Execute(sql, new { Id = id });
+        return con.Execute(sql, new { Id = id }) > 0;
     }
 }
