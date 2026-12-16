@@ -4,6 +4,7 @@ using DrinksInfo.Models;
 using DrinksInfo.ServiceDtos;
 using DrinksInfo.Services;
 using DrinksInfo.UI.Enums;
+using Microsoft.Data.Sqlite;
 using Spectre.Console;
 using static DrinksInfo.UI.Enums.UserInterfaceEnums;
 
@@ -17,6 +18,10 @@ internal class UserInterface
         );
     private readonly Style SuccessStyle = new Style(
         foreground: Color.Green,
+        decoration: Decoration.Bold
+        );
+    private readonly Style PromptStyle = new Style(
+        foreground: Color.Yellow,
         decoration: Decoration.Bold
         );
     private readonly DrinksService _service;
@@ -122,11 +127,10 @@ internal class UserInterface
             }
 
             DisplayDrinkDetails(drinkDetails);
-            var addToFavorites = AnsiConsole.Confirm("Add Drink to favorites?", false);
+            var addToFavorites = AnsiConsole.Confirm($"[{PromptStyle.ToMarkup()}]Add Drink to favorites?[/]", false);
             if (addToFavorites)
             {
                 AddDrinkToFavorites(chosenDrink);
-                DisplayMessage($"Drink {chosenDrink.Name} successfully added to Favorites list!", SuccessStyle);
             }
 
             Intermission();
@@ -172,17 +176,16 @@ internal class UserInterface
 
     private void DisplayDrinkDetails(DrinkDetailsDto drink)
     {
-        AnsiConsole.MarkupLine($"Drink: {drink.Name}");
-        AnsiConsole.MarkupLine($"Category: {drink.Category}");
-        AnsiConsole.MarkupLine($"IBA: {drink.IBA}");
-        AnsiConsole.MarkupLine($"Alcohol Category: {drink.Alcohol}");
-
-        AnsiConsole.MarkupLine($"Ingredients: ");
+        AnsiConsole.MarkupLine($"[bold blue]Drink:[/] {drink.Name}");
+        AnsiConsole.MarkupLine($"[bold blue]Category:[/] {drink.Category}");
+        AnsiConsole.MarkupLine($"[bold blue]IBA:[/] {drink.IBA}");
+        AnsiConsole.MarkupLine($"[bold blue]Alcohol Category:[/] {drink.Alcohol}");
+        AnsiConsole.MarkupLine($"[bold blue]Ingredients:[/] ");
         foreach ((string Ingredient, string Measure) in drink.Ingredients)
         {
             AnsiConsole.MarkupLine($"\t{Ingredient}: {Measure}");
         }
-        AnsiConsole.MarkupLine($"Instructions: \n\t{drink.Instructions}");
+        AnsiConsole.MarkupLine($"[bold blue]Instructions:[/] \n\t{drink.Instructions}");
     }
 
     private DrinkSummaryDto PromptForDrink(List<DrinkSummaryDto> drinkChoices)
