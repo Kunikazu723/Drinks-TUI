@@ -56,9 +56,31 @@ internal class UserInterface
 
     }
 
-    private void FavoriteDrinks()
+    private async Task FavoriteDrinksAsync()
     {
+        List<FavoriteDrinksModel> favoriteDrinks = _favoriteDrinksDao.GetAllItems();
+        if (favoriteDrinks.Count == 0)
+    {
+            DisplayMessage("Favorite drinks list is empty", ErrorStyle);
+            Intermission();
+            return;
+        }
 
+        FavoriteDrinksModel choice = AnsiConsole.Prompt(
+            new SelectionPrompt<FavoriteDrinksModel>()
+            .Title("Select Drink")
+            .PageSize(20)
+            .AddChoices(favoriteDrinks)
+            .UseConverter(drink => drink.Name));
+
+        var drinkDetails = await _service.GetDrinkDetailsByIdAsync(choice.ApiId);
+        if (drinkDetails is null)
+        {
+            DisplayMessage($"Sorry, details about drink {choice.Name} could not be found", ErrorStyle);
+            return;
+        }
+        DisplayDrinkDetails(drinkDetails);
+        Intermission();
     }
 
     private async Task GetDrinkInfo()
