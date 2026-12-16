@@ -23,7 +23,7 @@ internal class UserInterface
             new SelectionPrompt<MainMenuOptions>()
             .Title("What do you want to do?")
             .AddChoices(Enum.GetValues<MainMenuOptions>())
-            .UseConverter(UserInterfaceEnums.GetLabel));
+            .UseConverter(GetLabel));
     }
 
     internal async Task Run()

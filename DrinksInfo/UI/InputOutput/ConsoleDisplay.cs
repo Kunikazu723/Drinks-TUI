@@ -5,18 +5,7 @@ namespace DrinksInfo.UI.InputOutput;
 
 internal class ConsoleDisplay
 {
-    public readonly Style ErrorStyle = new Style(
-    foreground: Color.Red,
-    decoration: Decoration.Bold
-    );
-    public readonly Style SuccessStyle = new Style(
-        foreground: Color.Green,
-        decoration: Decoration.Bold
-        );
-    public readonly Style PromptStyle = new Style(
-        foreground: Color.Yellow,
-        decoration: Decoration.Bold
-        );
+    
     internal void DisplayDrinkDetails(DrinkDetailsDto drink)
     {
         AnsiConsole.MarkupLine($"[bold blue]Drink:[/] {drink.Name}");

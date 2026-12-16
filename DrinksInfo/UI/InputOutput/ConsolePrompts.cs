@@ -46,13 +46,13 @@ internal class ConsolePrompts
             .UseConverter(drink => drink.Name));
     }
 
-    internal bool ConfirmationPrompt(string prompt, Style promptStyle, bool defaultValue = false)
+    internal bool ConfirmationPrompt(string prompt, bool defaultValue = false)
     {
-        return AnsiConsole.Confirm($"[{promptStyle.ToMarkup()}]" + prompt + "[/]", defaultValue);
+        return AnsiConsole.Confirm($"[{Styles.Prompt.ToMarkup()}]" + prompt + "[/]", defaultValue);
     }
     internal void Intermission()
     {
-        AnsiConsole.Write(new Text("Press Any Key to Continue", new Style(foreground: Color.Grey)));
+        AnsiConsole.Write(new Text("Press Any Key to Continue", Styles.Hint));
         Console.ReadKey();
     }
 }

@@ -25,7 +25,7 @@ internal class FavoriteDrinksFlow
         List<FavoriteDrinksModel> favoriteDrinks = _favoriteDrinksDao.GetAllItems();
         if (favoriteDrinks.Count == 0)
         {
-            _display.Message("Favorite drinks list is empty", _display.ErrorStyle);
+            _display.Message("Favorite drinks list is empty", Styles.Error);
             _prompts.Intermission();
             return;
         }
@@ -35,17 +35,17 @@ internal class FavoriteDrinksFlow
         var drinkDetails = await _drinksService.GetDrinkDetailsByIdAsync(choice.ApiId);
         if (drinkDetails is null)
         {
-            _display.Message($"Sorry, details about drink {choice.Name} could not be found", _display.ErrorStyle);
+            _display.Message($"Sorry, details about drink {choice.Name} could not be found", Styles.Error);
             return;
         }
         _display.DisplayDrinkDetails(drinkDetails);
-        var removeFromFavorites = _prompts.ConfirmationPrompt("Remove from favorites?", _display.PromptStyle);
+        var removeFromFavorites = _prompts.ConfirmationPrompt("Remove from favorites?");
         if (removeFromFavorites)
         {
             
             if (_favoriteDrinksDao.DeleteItemById(choice.Id))
             {
-                _display.Message($"Successfully removed {choice.Name} from Favorites list", _display.SuccessStyle);
+                _display.Message($"Successfully removed {choice.Name} from Favorites list", Styles.Success);
             }
         }
         _prompts.Intermission();
