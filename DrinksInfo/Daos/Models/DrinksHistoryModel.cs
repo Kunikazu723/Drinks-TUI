@@ -2,8 +2,8 @@
 
 internal record class DrinksHistoryModel
 {
-    public int Id { get; init; }
-    public int DrinkApiId { get; init; }
-    public string Drinkname { get; init; } = string.Empty;
-    public DateTime CreatedAr { get; init; }
+    public long Id { get; init; }
+    public long DrinkApiId { get; init; }
+    public string DrinkName { get; init; } = string.Empty;
+    public DateTime CreatedAt { get; init; }
 }

@@ -16,16 +16,20 @@ var connectionStringBuilder = new SqliteConnectionStringBuilder()
 var dbInitializer = new DatabaseInitializer(connectionStringBuilder.ConnectionString);
 dbInitializer.Run();
 
-var drinksService = new DrinksApiService(client);
+var drinksHistoryDao = new DrinksHistoryDao(connectionStringBuilder.ConnectionString);
+var drinksHistoryService = new DrinksHistoryService(drinksHistoryDao);
 
 var favoriteDrinksDao = new FavoriteDrinksDao(connectionStringBuilder.ConnectionString);
 var favoriteDrinksService = new FavoriteDrinksService(favoriteDrinksDao);
 
+var drinksApiService = new DrinksApiService(client, drinksHistoryDao);
+
 var consolePrompts = new ConsolePrompts();
 var consoleDisplay = new ConsoleDisplay();
 
-var browseDrinksFlow = new BrowseDrinksFlow(drinksService, consolePrompts, consoleDisplay, favoriteDrinksService);
-var favoriteDrinksFlow = new FavoriteDrinksFlow(consoleDisplay, consolePrompts, favoriteDrinksDao, drinksService);
+var browseDrinksFlow = new BrowseDrinksFlow(drinksApiService, consolePrompts, consoleDisplay, favoriteDrinksService);
+var favoriteDrinksFlow = new FavoriteDrinksFlow(consoleDisplay, consolePrompts, favoriteDrinksDao, drinksApiService);
+var previousDrinksFlow = new PreviousDrinksFlow(drinksHistoryService, consoleDisplay);
 
-var userInterface = new UserInterface(browseDrinksFlow, favoriteDrinksFlow, consolePrompts);
+var userInterface = new UserInterface(browseDrinksFlow, favoriteDrinksFlow, consolePrompts, previousDrinksFlow);
 await userInterface.Run();

@@ -26,7 +26,6 @@ internal class FavoriteDrinksFlow
         if (favoriteDrinks.Count == 0)
         {
             _display.Message("Favorite drinks list is empty", Styles.Error);
-            _prompts.Intermission();
             return;
         }
 
@@ -53,6 +52,5 @@ internal class FavoriteDrinksFlow
                 _display.Message($"Successfully removed {choice.Name} from Favorites list", Styles.Success);
             }
         }
-        _prompts.Intermission();
     }
 }

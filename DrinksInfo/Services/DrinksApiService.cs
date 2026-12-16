@@ -1,4 +1,6 @@
-﻿using DrinksInfo.Services.ApiDtos;
+﻿using DrinksInfo.Daos;
+using DrinksInfo.Daos.Models;
+using DrinksInfo.Services.ApiDtos;
 using DrinksInfo.Services.ServiceDtos;
 using System.Net.Http.Json;
 
@@ -7,10 +9,11 @@ namespace DrinksInfo.Services;
 internal class DrinksApiService
 {
     private readonly HttpClient _httpClient;
-
-    internal DrinksApiService(HttpClient httpClient)
+    private readonly DrinksHistoryDao _drinksHistoryDao;
+    internal DrinksApiService(HttpClient httpClient, DrinksHistoryDao drinksHistoryDao)
     {
         _httpClient = httpClient;
+        _drinksHistoryDao = drinksHistoryDao;
     }
 
     internal async Task<List<string>> GetCategoriesNamesAsync()
@@ -67,7 +70,13 @@ internal class DrinksApiService
                 (ingredient ?? "N/A", measure ?? "N/A")
                 );
         }
-
+        DrinksHistoryModel historyModel = new()
+        {
+            DrinkApiId = mappedDrink.Id,
+            DrinkName = mappedDrink.Name,
+            CreatedAt = DateTime.Now
+        };
+        _drinksHistoryDao.InsertItem(historyModel);
         return mappedDrink;
     }
 }

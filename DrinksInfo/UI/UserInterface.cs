@@ -10,12 +10,14 @@ internal class UserInterface
 
     private readonly BrowseDrinksFlow _browseDrinksWorkflow;
     private readonly FavoriteDrinksFlow _favoriteDrinksFlow;
+    private readonly PreviousDrinksFlow _previousDrinksFlow;
     private readonly ConsolePrompts _prompts;
-    public UserInterface(BrowseDrinksFlow browseDrinksWorkflow, FavoriteDrinksFlow favoriteDrinksFlow, ConsolePrompts prompts)
+    public UserInterface(BrowseDrinksFlow browseDrinksWorkflow, FavoriteDrinksFlow favoriteDrinksFlow, ConsolePrompts prompts, PreviousDrinksFlow previousDrinksFlow)
     {
         _browseDrinksWorkflow = browseDrinksWorkflow;
         _favoriteDrinksFlow = favoriteDrinksFlow;
         _prompts = prompts;
+        _previousDrinksFlow = previousDrinksFlow;
     }
 
     internal async Task Run()
@@ -35,12 +37,14 @@ internal class UserInterface
                 case MainMenuOptions.PopularDrinks:
                     break;
                 case MainMenuOptions.PreviouslyViewedDrinks:
+                    _previousDrinksFlow.DrinksHistory();
                     break;
                 case MainMenuOptions.Exit:
                     return;
                 default:
                     break;
             }
+            _prompts.Intermission();
         }
 
     }

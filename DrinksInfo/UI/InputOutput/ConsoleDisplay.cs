@@ -1,4 +1,5 @@
-﻿using DrinksInfo.Services.ServiceDtos;
+﻿using DrinksInfo.Daos.Models;
+using DrinksInfo.Services.ServiceDtos;
 using Spectre.Console;
 
 namespace DrinksInfo.UI.InputOutput;
@@ -24,5 +25,17 @@ internal class ConsoleDisplay
     {
         AnsiConsole.Write(new Text(message, style));
         Console.WriteLine();
+    }
+
+    internal void DisplayHistoryTable(List<DrinksHistoryDto> items)
+    {
+        var table = new Table()
+            .AddColumns("Drink Name", "Access Date")
+            .Title("Drinks History");
+        foreach(DrinksHistoryDto item in items)
+        {
+            table.AddRow(item.Drinkname, item.CreatedAt.ToString());
+        }
+        AnsiConsole.Write(table);
     }
 }

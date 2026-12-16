@@ -48,7 +48,6 @@ internal class BrowseDrinksFlow
         if (drinkDetails is null)
         {
             _display.Message($"Drink details for {chosenDrink.Name} is not available", Styles.Error);
-            _prompts.Intermission();
             return;
         }
 
@@ -72,7 +71,6 @@ internal class BrowseDrinksFlow
                     throw new NotImplementedException();
             }
         }
-        _prompts.Intermission();
     }
 
 }
