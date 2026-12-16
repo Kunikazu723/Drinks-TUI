@@ -8,7 +8,7 @@ internal class ConsolePrompts
     {
         return AnsiConsole.Prompt(
             new SelectionPrompt<T>()
-            .Title($"[{Styles.Prompt.ToMarkup()}]"+promptTitle+"[/]")
+            .Title($"[{Styles.Prompt.ToMarkup()}]" + promptTitle + "[/]")
             .AddChoices(Enum.GetValues<T>())
             .UseConverter(converter));
     }
@@ -27,7 +27,7 @@ internal class ConsolePrompts
                 .AddChoices(choices)
                 .UseConverter(converter));
     }
-    internal string? PromptForItem(IEnumerable<string> choices, string promptTitle) 
+    internal string? PromptForItem(IEnumerable<string> choices, string promptTitle)
     {
         return PromptForItem(choices, promptTitle, (name) => name);
     }

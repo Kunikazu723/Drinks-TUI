@@ -6,7 +6,7 @@ namespace DrinksInfo.UI.InputOutput;
 
 internal class ConsoleDisplay
 {
-    
+
     internal void DisplayDrinkDetails(DrinkDetailsDto drink)
     {
         AnsiConsole.MarkupLine($"[bold blue]Drink:[/] {drink.Name}");
@@ -32,7 +32,7 @@ internal class ConsoleDisplay
         var table = new Table()
             .AddColumns("Drink Name", "Access Date")
             .Title("Drinks History");
-        foreach(DrinksHistoryDto item in items)
+        foreach (DrinksHistoryDto item in items)
         {
             table.AddRow(item.Drinkname, item.CreatedAt.ToString());
         }
