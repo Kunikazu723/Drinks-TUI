@@ -27,5 +27,5 @@ var consoleDisplay = new ConsoleDisplay();
 var browseDrinksFlow = new BrowseDrinksFlow(drinksService, consolePrompts, consoleDisplay, favoriteDrinksService);
 var favoriteDrinksFlow = new FavoriteDrinksFlow(consoleDisplay, consolePrompts, favoriteDrinksDao, drinksService);
 
-var userInterface = new UserInterface(browseDrinksFlow, favoriteDrinksFlow);
+var userInterface = new UserInterface(browseDrinksFlow, favoriteDrinksFlow, consolePrompts);
 await userInterface.Run();

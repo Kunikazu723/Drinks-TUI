@@ -4,6 +4,14 @@ namespace DrinksInfo.UI.InputOutput;
 
 internal class ConsolePrompts
 {
+    internal T GetUserEnum<T>(string promptTitle, Func<T, string> converter) where T : struct, Enum
+    {
+        return AnsiConsole.Prompt(
+            new SelectionPrompt<T>()
+            .Title($"[{Styles.Prompt.ToMarkup()}]"+promptTitle+"[/]")
+            .AddChoices(Enum.GetValues<T>())
+            .UseConverter(converter));
+    }
     internal T? PromptForItem<T>(IEnumerable<T> choices, string promptTitle, Func<T, string> converter) where T : notnull
     {
         if (choices.Count() == 0)
