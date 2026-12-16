@@ -30,7 +30,7 @@ internal class FavoriteDrinksFlow
             return;
         }
 
-        FavoriteDrinksDto? choice = _prompts.PromptForItem(favoriteDrinks, "Select favorite drink", (drink) => drink.Name);
+        FavoriteDrinksDto? choice = _prompts.SelectionPromptForItem(favoriteDrinks, "Select favorite drink", (drink) => drink.Name);
         if (choice is null)
         {
             _display.Message("Error: Could not display choice prompt", Styles.Error);

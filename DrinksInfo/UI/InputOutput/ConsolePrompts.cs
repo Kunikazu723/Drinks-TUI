@@ -12,7 +12,7 @@ internal class ConsolePrompts
             .AddChoices(Enum.GetValues<T>())
             .UseConverter(converter));
     }
-    internal T? PromptForItem<T>(IEnumerable<T> choices, string promptTitle, Func<T, string> converter) where T : notnull
+    internal T? SelectionPromptForItem<T>(IEnumerable<T> choices, string promptTitle, Func<T, string> converter) where T : notnull
     {
         if (choices.Count() == 0)
         {
@@ -27,9 +27,9 @@ internal class ConsolePrompts
                 .AddChoices(choices)
                 .UseConverter(converter));
     }
-    internal string? PromptForItem(IEnumerable<string> choices, string promptTitle)
+    internal string? SelectionPromptForItem(IEnumerable<string> choices, string promptTitle)
     {
-        return PromptForItem(choices, promptTitle, (name) => name);
+        return SelectionPromptForItem(choices, promptTitle, (name) => name);
     }
 
     internal bool ConfirmationPrompt(string prompt, bool defaultValue = false)
