@@ -36,10 +36,14 @@ internal class UserInterface
 
     internal async Task Run()
     {
+        while (true)
+        {
+            Console.Clear();
         var option = GetUserOption();
         switch (option)
         {
             case MainMenuOptions.FavoriteDrinks:
+                    await FavoriteDrinksAsync();
                 break;
             case MainMenuOptions.LookUpDrink:
                 await GetDrinkInfo();
@@ -52,6 +56,7 @@ internal class UserInterface
                 return;
             default:
                 break;
+        }
         }
 
     }
