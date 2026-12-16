@@ -1,4 +1,6 @@
 ﻿using DrinksInfo.ApiDtos;
+using DrinksInfo.Daos;
+using DrinksInfo.Models;
 using DrinksInfo.ServiceDtos;
 using DrinksInfo.Services;
 using DrinksInfo.UI.Enums;
@@ -155,13 +157,11 @@ internal class UserInterface
         AnsiConsole.MarkupLine($"Alcohol Category: {drink.Alcohol}");
 
             AnsiConsole.MarkupLine($"Ingredients: ");
-            foreach ((string Ingredient, string Measure) in drinkDetails.Ingredients)
+        foreach ((string Ingredient, string Measure) in drink.Ingredients)
             {
                 AnsiConsole.MarkupLine($"\t{Ingredient}: {Measure}");
             }
-            AnsiConsole.MarkupLine($"Instructions: \n\t{drinkDetails.Instructions}");
-            Intermission();
-        }
+        AnsiConsole.MarkupLine($"Instructions: \n\t{drink.Instructions}");
     }
 
     private DrinkSummaryDto PromptForDrink(List<DrinkSummaryDto> drinkChoices)
@@ -199,6 +199,7 @@ internal class UserInterface
     private void DisplayMessage(string message, Style style)
     {
         AnsiConsole.Write(new Text(message, style));
+        Console.WriteLine();
     }
 
     private void Intermission()
