@@ -1,6 +1,7 @@
 ﻿using DrinksInfo.Daos;
 using DrinksInfo.Daos.Models;
 using DrinksInfo.Services.ApiDtos;
+using DrinksInfo.Services.ServiceDtos;
 using Microsoft.Data.Sqlite;
 
 namespace DrinksInfo.Services;
@@ -19,6 +20,18 @@ internal class FavoriteDrinksService
         Failure,
         AlreadyFavorited
     }
+    internal List<FavoriteDrinksDto> GetAllItems()
+    {
+        return _favoriteDrinksDao.GetAllItems()
+            .Select(item => new FavoriteDrinksDto { ApiId = item.ApiId, Id = item.Id, Name = item.Name })
+            .ToList();
+    }
+
+    internal bool DeleteItemById(long id)
+    {
+        return _favoriteDrinksDao.DeleteItemById(id);
+    }
+
     internal AddToFavoritesResult AddDrinkToFavorites(DrinkSummaryDto drink)
     {
         var drinkModel = new FavoriteDrinksModel()

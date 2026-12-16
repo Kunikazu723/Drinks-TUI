@@ -28,7 +28,7 @@ var consolePrompts = new ConsolePrompts();
 var consoleDisplay = new ConsoleDisplay();
 
 var browseDrinksFlow = new BrowseDrinksFlow(drinksApiService, consolePrompts, consoleDisplay, favoriteDrinksService);
-var favoriteDrinksFlow = new FavoriteDrinksFlow(consoleDisplay, consolePrompts, favoriteDrinksDao, drinksApiService);
+var favoriteDrinksFlow = new FavoriteDrinksFlow(consoleDisplay, consolePrompts, favoriteDrinksService, drinksApiService);
 var previousDrinksFlow = new PreviousDrinksFlow(drinksHistoryService, consoleDisplay);
 
 var userInterface = new UserInterface(browseDrinksFlow, favoriteDrinksFlow, consolePrompts, previousDrinksFlow);

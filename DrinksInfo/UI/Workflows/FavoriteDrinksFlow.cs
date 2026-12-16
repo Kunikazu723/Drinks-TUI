@@ -1,6 +1,7 @@
 ﻿using DrinksInfo.Daos;
 using DrinksInfo.Daos.Models;
 using DrinksInfo.Services;
+using DrinksInfo.Services.ServiceDtos;
 using DrinksInfo.UI.InputOutput;
 
 namespace DrinksInfo.UI.Workflows;
@@ -9,27 +10,27 @@ internal class FavoriteDrinksFlow
 {
     private readonly ConsolePrompts _prompts;
     private readonly ConsoleDisplay _display;
-    private readonly FavoriteDrinksDao _favoriteDrinksDao;
+    private readonly FavoriteDrinksService _favoriteDrinksService;
     private readonly DrinksApiService _drinksService;
 
-    public FavoriteDrinksFlow(ConsoleDisplay display, ConsolePrompts prompts, FavoriteDrinksDao favoriteDrinksDao, DrinksApiService drinksService)
+    public FavoriteDrinksFlow(ConsoleDisplay display, ConsolePrompts prompts, FavoriteDrinksService favoriteDrinksService, DrinksApiService drinksService)
     {
         _display = display;
         _prompts = prompts;
-        _favoriteDrinksDao = favoriteDrinksDao;
+        _favoriteDrinksService = favoriteDrinksService;
         _drinksService = drinksService;
     }
 
     internal async Task FavoriteDrinksAsync()
     {
-        List<FavoriteDrinksModel> favoriteDrinks = _favoriteDrinksDao.GetAllItems();
+        List<FavoriteDrinksDto> favoriteDrinks = _favoriteDrinksService.GetAllItems();
         if (favoriteDrinks.Count == 0)
         {
             _display.Message("Favorite drinks list is empty", Styles.Error);
             return;
         }
 
-        FavoriteDrinksModel? choice = _prompts.PromptForItem(favoriteDrinks, "Select favorite drink", (drink) => drink.Name);
+        FavoriteDrinksDto? choice = _prompts.PromptForItem(favoriteDrinks, "Select favorite drink", (drink) => drink.Name);
         if (choice is null)
         {
             _display.Message("Error: Could not display choice prompt", Styles.Error);
@@ -47,7 +48,7 @@ internal class FavoriteDrinksFlow
         if (removeFromFavorites)
         {
             
-            if (_favoriteDrinksDao.DeleteItemById(choice.Id))
+            if (_favoriteDrinksService.DeleteItemById(choice.Id))
             {
                 _display.Message($"Successfully removed {choice.Name} from Favorites list", Styles.Success);
             }
