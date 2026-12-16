@@ -13,6 +13,10 @@ internal class UserInterface
         foreground: Color.Red,
         decoration: Decoration.Bold
         );
+    private readonly Style SuccessStyle = new Style(
+        foreground: Color.Green,
+        decoration: Decoration.Bold
+        );
     private readonly DrinksService _service;
     public UserInterface(DrinksService service)
     {
