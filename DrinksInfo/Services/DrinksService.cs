@@ -35,7 +35,7 @@ internal class DrinksService
         return drinksResponse.Objects;
     }
 
-    internal async Task<DrinkDetailsDto?> GetDrinkDetailsByIdAsync(int drinkId)
+    internal async Task<DrinkDetailsDto?> GetDrinkDetailsByIdAsync(long drinkId)
     {
         var notAvailable = "N/A";
         var drinksResponse = await _httpClient.GetFromJsonAsync<DrinksReponseDto<Dictionary<string, string>>>($"lookup.php?i={drinkId}");
