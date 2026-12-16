@@ -41,24 +41,24 @@ internal class UserInterface
         while (true)
         {
             Console.Clear();
-        var option = GetUserOption();
-        switch (option)
-        {
-            case MainMenuOptions.FavoriteDrinks:
+            var option = GetUserOption();
+            switch (option)
+            {
+                case MainMenuOptions.FavoriteDrinks:
                     await FavoriteDrinksAsync();
-                break;
-            case MainMenuOptions.LookUpDrink:
-                await GetDrinkInfo();
-                break;
-            case MainMenuOptions.PopularDrinks:
-                break;
-            case MainMenuOptions.PreviouslyViewedDrinks:
-                break;
-            case MainMenuOptions.Exit:
-                return;
-            default:
-                break;
-        }
+                    break;
+                case MainMenuOptions.LookUpDrink:
+                    await GetDrinkInfo();
+                    break;
+                case MainMenuOptions.PopularDrinks:
+                    break;
+                case MainMenuOptions.PreviouslyViewedDrinks:
+                    break;
+                case MainMenuOptions.Exit:
+                    return;
+                default:
+                    break;
+            }
         }
 
     }
@@ -67,7 +67,7 @@ internal class UserInterface
     {
         List<FavoriteDrinksModel> favoriteDrinks = _favoriteDrinksDao.GetAllItems();
         if (favoriteDrinks.Count == 0)
-    {
+        {
             DisplayMessage("Favorite drinks list is empty", ErrorStyle);
             Intermission();
             return;
@@ -156,11 +156,11 @@ internal class UserInterface
         AnsiConsole.MarkupLine($"IBA: {drink.IBA}");
         AnsiConsole.MarkupLine($"Alcohol Category: {drink.Alcohol}");
 
-            AnsiConsole.MarkupLine($"Ingredients: ");
+        AnsiConsole.MarkupLine($"Ingredients: ");
         foreach ((string Ingredient, string Measure) in drink.Ingredients)
-            {
-                AnsiConsole.MarkupLine($"\t{Ingredient}: {Measure}");
-            }
+        {
+            AnsiConsole.MarkupLine($"\t{Ingredient}: {Measure}");
+        }
         AnsiConsole.MarkupLine($"Instructions: \n\t{drink.Instructions}");
     }
 
