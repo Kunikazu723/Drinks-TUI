@@ -1,4 +1,5 @@
 ﻿using DrinksInfo;
+using DrinksInfo.Daos;
 using DrinksInfo.Services;
 using DrinksInfo.UI;
 using Microsoft.Data.Sqlite;
@@ -14,5 +15,6 @@ dbInitializer.Run();
 
 client.BaseAddress = new Uri("https://www.thecocktaildb.com/api/json/v1/1/");
 var drinksService = new DrinksService(client);
-var userInterface = new UserInterface(drinksService);
+var favoriteDrinksDao = new FavoriteDrinksDao(connectionStringBuilder.ConnectionString);
+var userInterface = new UserInterface(drinksService, favoriteDrinksDao);
 await userInterface.Run();
