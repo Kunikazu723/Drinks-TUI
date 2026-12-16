@@ -119,7 +119,17 @@ internal class UserInterface
                 return;
             }
 
+            DisplayDrinkDetails(drinkDetails);
+            var addToFavorites = AnsiConsole.Confirm("Add Drink to favorites?", false);
+            if (addToFavorites)
+            {
+                AddDrinkToFavorites(chosenDrink);
+                DisplayMessage($"Drink {chosenDrink.Name} successfully added to Favorites list!", SuccessStyle);
+            }
 
+            Intermission();
+        }
+    }
 
     private void AddDrinkToFavorites(DrinkSummaryDto drink)
     {
