@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace DrinksInfo.UI.Enums;
+﻿namespace DrinksInfo.UI.Enums;
 
 internal class UserInterfaceEnums
 {

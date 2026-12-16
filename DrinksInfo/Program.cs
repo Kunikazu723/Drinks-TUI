@@ -2,6 +2,8 @@
 using DrinksInfo.Daos;
 using DrinksInfo.Services;
 using DrinksInfo.UI;
+using DrinksInfo.UI.InputOutput;
+using DrinksInfo.UI.Workflows;
 using Microsoft.Data.Sqlite;
 
 using HttpClient client = new();
@@ -15,6 +17,15 @@ var dbInitializer = new DatabaseInitializer(connectionStringBuilder.ConnectionSt
 dbInitializer.Run();
 
 var drinksService = new DrinksService(client);
+
 var favoriteDrinksDao = new FavoriteDrinksDao(connectionStringBuilder.ConnectionString);
-var userInterface = new UserInterface(drinksService, favoriteDrinksDao);
+var favoriteDrinksService = new FavoriteDrinksService(favoriteDrinksDao);
+
+var consolePrompts = new ConsolePrompts();
+var consoleDisplay = new ConsoleDisplay();
+
+var browseDrinksFlow = new BrowseDrinksFlow(drinksService, consolePrompts, consoleDisplay, favoriteDrinksService);
+var favoriteDrinksFlow = new FavoriteDrinksFlow(consoleDisplay, consolePrompts, favoriteDrinksDao, drinksService);
+
+var userInterface = new UserInterface(browseDrinksFlow, favoriteDrinksFlow);
 await userInterface.Run();

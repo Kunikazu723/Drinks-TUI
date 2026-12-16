@@ -1,7 +1,6 @@
 ﻿using Dapper;
 using DrinksInfo.Models;
 using Microsoft.Data.Sqlite;
-using System.Collections.ObjectModel;
 
 namespace DrinksInfo.Daos;
 
@@ -20,11 +19,17 @@ internal class FavoriteDrinksDao
         using var connection = new SqliteConnection(_connectionString);
         return connection.Execute(sql, item);
     }
-
     internal List<FavoriteDrinksModel> GetAllItems()
     {
         var sql = @"SELECT * FROM FavoriteDrinks";
         using var connectin = new SqliteConnection(_connectionString);
         return connectin.Query<FavoriteDrinksModel>(sql).AsList();
+    }
+
+    internal int DeleteItemById(long id)
+    {
+        var sql = @"DELETE FROM FavoriteDrinks WHERE Id = @Id";
+        using var con = new SqliteConnection(_connectionString);
+        return con.Execute(sql, new { Id = id });
     }
 }

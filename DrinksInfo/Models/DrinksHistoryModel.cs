@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace DrinksInfo.Models;
+﻿namespace DrinksInfo.Models;
 
 internal record class DrinksHistoryModel
 {
