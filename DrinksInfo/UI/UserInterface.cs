@@ -142,10 +142,31 @@ internal class UserInterface
             CreatedAt = DateTime.Now,
         };
 
+        try
+        {
         var affectedRows = _favoriteDrinksDao.InsertItem(drinkModel);
         if (affectedRows == 0)
         {
             DisplayMessage("Something went wrong. Drink was not added to favorites", ErrorStyle);
+        }
+            else
+            {
+                DisplayMessage($"Drink {drink.Name} successfully added to Favorites list!", SuccessStyle);
+            }
+
+        }
+        catch (SqliteException ex)
+        {
+            var message = "";
+            if (ex.SqliteErrorCode == 19)
+            {
+                message = "Drink is already in Favorites list";
+            }
+            else
+            {
+                message = "Database Error";
+    }
+            DisplayMessage(message, ErrorStyle);
         }
     }
 
