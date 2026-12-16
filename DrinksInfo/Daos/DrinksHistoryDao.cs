@@ -1,5 +1,6 @@
 ﻿using Dapper;
 using DrinksInfo.Daos.Models;
+using DrinksInfo.Services.ServiceDtos;
 using Microsoft.Data.Sqlite;
 
 namespace DrinksInfo.Daos;
@@ -25,5 +26,16 @@ internal class DrinksHistoryDao
         var sql = @"SELECT * FROM DrinksHistory";
         using var con = new SqliteConnection(_connectionString);
         return con.Query<DrinksHistoryModel>(sql).AsList();
+    }
+
+    internal List<DrinkViewsDto> GetAllViews()
+    {
+        var sql = @"SELECT DrinkApiId, DrinkName, COUNT(*) AS  Views
+                    FROM DrinksHistory
+                    GROUP BY DrinkName
+                    ORDER BY Views DESC 
+                    LIMIT 10;";
+        using var con = new SqliteConnection(_connectionString);
+        return con.Query<DrinkViewsDto>(sql).AsList();
     }
 }

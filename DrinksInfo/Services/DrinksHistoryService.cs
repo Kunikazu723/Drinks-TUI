@@ -42,4 +42,8 @@ internal class DrinksHistoryService
             .OrderByDescending(drinkHistory => drinkHistory.CreatedAt)
             .ToList();
     }
+    internal List<DrinkViewsDto> GetAllViews()
+    {
+        return _dao.GetAllViews();
+    }
 }

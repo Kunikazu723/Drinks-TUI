@@ -27,6 +27,18 @@ internal class ConsoleDisplay
         Console.WriteLine();
     }
 
+    internal void DisplayViewsTable(List<DrinkViewsDto> views)
+    {
+        var table = new Table()
+            .Title("Most Popular Drinks")
+            .AddColumns("Drink", "Views");
+        foreach (var item in views)
+        {
+            table.AddRow(item.DrinkName, item.Views.ToString());
+        }
+        AnsiConsole.Write(table);
+    }
+
     internal void DisplayHistoryTable(List<DrinksHistoryDto> items)
     {
         var table = new Table()

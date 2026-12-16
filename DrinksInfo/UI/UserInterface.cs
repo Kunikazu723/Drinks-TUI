@@ -11,13 +11,15 @@ internal class UserInterface
     private readonly BrowseDrinksFlow _browseDrinksWorkflow;
     private readonly FavoriteDrinksFlow _favoriteDrinksFlow;
     private readonly PreviousDrinksFlow _previousDrinksFlow;
+    private readonly TopDrinksFlow _topDrinksFlow;
     private readonly ConsolePrompts _prompts;
-    public UserInterface(BrowseDrinksFlow browseDrinksWorkflow, FavoriteDrinksFlow favoriteDrinksFlow, ConsolePrompts prompts, PreviousDrinksFlow previousDrinksFlow)
+    public UserInterface(BrowseDrinksFlow browseDrinksWorkflow, FavoriteDrinksFlow favoriteDrinksFlow, ConsolePrompts prompts, PreviousDrinksFlow previousDrinksFlow, TopDrinksFlow topDrinksFlow)
     {
         _browseDrinksWorkflow = browseDrinksWorkflow;
         _favoriteDrinksFlow = favoriteDrinksFlow;
         _prompts = prompts;
         _previousDrinksFlow = previousDrinksFlow;
+        _topDrinksFlow = topDrinksFlow;
     }
 
     internal async Task Run()
@@ -35,6 +37,7 @@ internal class UserInterface
                     await _browseDrinksWorkflow.BrowseDrinks();
                     break;
                 case MainMenuOptions.PopularDrinks:
+                    await _topDrinksFlow.Run();
                     break;
                 case MainMenuOptions.PreviouslyViewedDrinks:
                     _previousDrinksFlow.DrinksHistory();

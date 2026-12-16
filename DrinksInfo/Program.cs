@@ -30,6 +30,7 @@ var consoleDisplay = new ConsoleDisplay();
 var browseDrinksFlow = new BrowseDrinksFlow(drinksApiService, consolePrompts, consoleDisplay, favoriteDrinksService);
 var favoriteDrinksFlow = new FavoriteDrinksFlow(consoleDisplay, consolePrompts, favoriteDrinksService, drinksApiService);
 var previousDrinksFlow = new PreviousDrinksFlow(drinksHistoryService, consoleDisplay);
+var topDrinksFlow = new TopDrinksFlow(consoleDisplay, drinksHistoryService, consolePrompts, drinksApiService);
 
-var userInterface = new UserInterface(browseDrinksFlow, favoriteDrinksFlow, consolePrompts, previousDrinksFlow);
+var userInterface = new UserInterface(browseDrinksFlow, favoriteDrinksFlow, consolePrompts, previousDrinksFlow, topDrinksFlow);
 await userInterface.Run();
