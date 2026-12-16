@@ -42,6 +42,9 @@ internal class DrinksService
         if (drinksResponse is null)
             return null;
         var plainDrink = drinksResponse.Objects[0];
+        if (plainDrink is null)
+            return null;
+
         var mappedDrink = new DrinkDetailsDto(
             Id: drinkId,
             Name: plainDrink["strDrink"] ?? notAvailable,
