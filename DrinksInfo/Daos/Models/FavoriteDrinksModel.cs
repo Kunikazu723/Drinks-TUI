@@ -1,4 +1,4 @@
-﻿namespace DrinksInfo.Models;
+﻿namespace DrinksInfo.Daos.Models;
 
 internal record class FavoriteDrinksModel
 {

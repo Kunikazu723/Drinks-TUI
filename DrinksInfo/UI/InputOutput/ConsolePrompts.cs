@@ -1,5 +1,5 @@
-﻿using DrinksInfo.ApiDtos;
-using DrinksInfo.Models;
+﻿using DrinksInfo.Daos.Models;
+using DrinksInfo.Services.ApiDtos;
 using Spectre.Console;
 using System.Collections.ObjectModel;
 

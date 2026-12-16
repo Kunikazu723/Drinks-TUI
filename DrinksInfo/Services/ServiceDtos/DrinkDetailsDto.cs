@@ -1,4 +1,4 @@
-﻿namespace DrinksInfo.ServiceDtos;
+﻿namespace DrinksInfo.Services.ServiceDtos;
 
 internal record class DrinkDetailsDto(
     long Id,

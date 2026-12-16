@@ -1,5 +1,5 @@
-﻿using DrinksInfo.ApiDtos;
-using DrinksInfo.ServiceDtos;
+﻿using DrinksInfo.Services.ApiDtos;
+using DrinksInfo.Services.ServiceDtos;
 using System.Net.Http.Json;
 
 namespace DrinksInfo.Services;

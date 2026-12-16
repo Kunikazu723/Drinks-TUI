@@ -1,5 +1,5 @@
 ﻿using Dapper;
-using DrinksInfo.Models;
+using DrinksInfo.Daos.Models;
 using Microsoft.Data.Sqlite;
 
 namespace DrinksInfo.Daos;

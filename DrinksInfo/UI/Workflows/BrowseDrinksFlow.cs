@@ -1,6 +1,6 @@
-﻿using DrinksInfo.ApiDtos;
-using DrinksInfo.ServiceDtos;
-using DrinksInfo.Services;
+﻿using DrinksInfo.Services;
+using DrinksInfo.Services.ApiDtos;
+using DrinksInfo.Services.ServiceDtos;
 using DrinksInfo.UI.InputOutput;
 
 namespace DrinksInfo.UI.Workflows;

@@ -1,5 +1,5 @@
 ﻿using DrinksInfo.Daos;
-using DrinksInfo.Models;
+using DrinksInfo.Daos.Models;
 using DrinksInfo.Services;
 using DrinksInfo.UI.InputOutput;
 

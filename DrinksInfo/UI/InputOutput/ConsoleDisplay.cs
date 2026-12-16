@@ -1,4 +1,4 @@
-﻿using DrinksInfo.ServiceDtos;
+﻿using DrinksInfo.Services.ServiceDtos;
 using Spectre.Console;
 
 namespace DrinksInfo.UI.InputOutput;
