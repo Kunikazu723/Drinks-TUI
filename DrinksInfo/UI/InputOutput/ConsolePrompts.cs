@@ -1,6 +1,7 @@
 ﻿using DrinksInfo.ApiDtos;
 using DrinksInfo.Models;
 using Spectre.Console;
+using System.Collections.ObjectModel;
 
 namespace DrinksInfo.UI.InputOutput;
 
@@ -23,6 +24,27 @@ internal class ConsolePrompts
                 .SearchPlaceholderText("Type to search categories")
                 .AddChoices(availableCategories));
     }
+
+    internal T? PromptForItem<T>(IEnumerable<T> choices, string promptTitle, Func<T, string> converter) where T : notnull
+    {
+        if (choices.Count() == 0)
+        {
+            return default;
+        }
+        return AnsiConsole.Prompt(
+            new SelectionPrompt<T>()
+                .Title(promptTitle)
+                .PageSize(20)
+                .EnableSearch()
+                .SearchPlaceholderText("Type to seach")
+                .AddChoices(choices)
+                .UseConverter(converter));
+    }
+    internal string? PromptForItem(IEnumerable<string> choices, string promptTitle) 
+    {
+        return PromptForItem(choices, promptTitle, (name) => name);
+    }
+
     internal DrinkSummaryDto PromptForDrink(List<DrinkSummaryDto> drinkChoices)
     {
         return AnsiConsole.Prompt(

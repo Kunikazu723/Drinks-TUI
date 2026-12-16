@@ -30,7 +30,12 @@ internal class FavoriteDrinksFlow
             return;
         }
 
-        FavoriteDrinksModel choice = _prompts.PromptForFavoriteDrink(favoriteDrinks);
+        FavoriteDrinksModel? choice = _prompts.PromptForItem(favoriteDrinks, "Select favorite drink", (drink) => drink.Name);
+        if (choice is null)
+        {
+            _display.Message("Error: Could not display choice prompt", Styles.Error);
+            return;
+        }
 
         var drinkDetails = await _drinksService.GetDrinkDetailsByIdAsync(choice.ApiId);
         if (drinkDetails is null)

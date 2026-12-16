@@ -23,7 +23,7 @@ internal class BrowseDrinksFlow
     {
         Console.Clear();
         var categoryNames = await _drinksService.GetCategoriesNamesAsync();
-        var categoryChoice = _prompts.PromptForCategory(categoryNames);
+        var categoryChoice = _prompts.PromptForItem(categoryNames, "Select category");
         if (categoryChoice is null)
         {
             _display.Message("No categories available", Styles.Error);
@@ -39,7 +39,12 @@ internal class BrowseDrinksFlow
             return;
         }
 
-        DrinkSummaryDto chosenDrink = _prompts.PromptForDrink(drinksSummaries);
+        DrinkSummaryDto? chosenDrink = _prompts.PromptForItem(drinksSummaries, "Select Drink", (drink) => drink.Name);
+        if (chosenDrink is null)
+        {
+            _display.Message("Error: Could not display drinks selection prompt", Styles.Error);
+            return;
+        }
 
         DrinkDetailsDto? drinkDetails = await _drinksService.GetDrinkDetailsByIdAsync(chosenDrink.Id);
         if (drinkDetails is null)
