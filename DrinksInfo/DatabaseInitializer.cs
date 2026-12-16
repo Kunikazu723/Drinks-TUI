@@ -36,7 +36,7 @@ internal class DatabaseInitializer
         var sql = @"
             CREATE TABLE IF NOT EXISTS DrinksHistory (
                 Id INTEGER PRIMARY KEY AUTOINCREMENT,
-                DrinkApiId INTEGER NOT NULL UNIQUE,
+                DrinkApiId INTEGER NOT NULL,
                 DrinkName TEXT NOT NULL,
                 CreatedAt TEXT NOT NULL
             )
