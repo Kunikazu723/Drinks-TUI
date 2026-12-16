@@ -18,9 +18,11 @@ internal class UserInterface
         decoration: Decoration.Bold
         );
     private readonly DrinksService _service;
-    public UserInterface(DrinksService service)
+    private readonly FavoriteDrinksDao _favoriteDrinksDao;
+    public UserInterface(DrinksService service, FavoriteDrinksDao favoriteDrinksDao)
     {
         _service = service;
+        _favoriteDrinksDao = favoriteDrinksDao;
     }
 
     private MainMenuOptions GetUserOption()
