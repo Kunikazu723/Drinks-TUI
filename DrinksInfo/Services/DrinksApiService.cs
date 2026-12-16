@@ -4,11 +4,11 @@ using System.Net.Http.Json;
 
 namespace DrinksInfo.Services;
 
-internal class DrinksService
+internal class DrinksApiService
 {
     private readonly HttpClient _httpClient;
 
-    internal DrinksService(HttpClient httpClient)
+    internal DrinksApiService(HttpClient httpClient)
     {
         _httpClient = httpClient;
     }

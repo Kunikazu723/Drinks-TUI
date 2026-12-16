@@ -7,11 +7,11 @@ namespace DrinksInfo.UI.Workflows;
 
 internal class BrowseDrinksFlow
 {
-    private readonly DrinksService _drinksService;
+    private readonly DrinksApiService _drinksService;
     private readonly FavoriteDrinksService _favoriteDrinksService;
     private readonly ConsolePrompts _prompts;
     private readonly ConsoleDisplay _display;
-    public BrowseDrinksFlow(DrinksService drinksService, ConsolePrompts prompts, ConsoleDisplay display, FavoriteDrinksService favoriteDrinksService)
+    public BrowseDrinksFlow(DrinksApiService drinksService, ConsolePrompts prompts, ConsoleDisplay display, FavoriteDrinksService favoriteDrinksService)
     {
         _drinksService = drinksService;
         _prompts = prompts;

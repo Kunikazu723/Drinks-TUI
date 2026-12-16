@@ -10,9 +10,9 @@ internal class FavoriteDrinksFlow
     private readonly ConsolePrompts _prompts;
     private readonly ConsoleDisplay _display;
     private readonly FavoriteDrinksDao _favoriteDrinksDao;
-    private readonly DrinksService _drinksService;
+    private readonly DrinksApiService _drinksService;
 
-    public FavoriteDrinksFlow(ConsoleDisplay display, ConsolePrompts prompts, FavoriteDrinksDao favoriteDrinksDao, DrinksService drinksService)
+    public FavoriteDrinksFlow(ConsoleDisplay display, ConsolePrompts prompts, FavoriteDrinksDao favoriteDrinksDao, DrinksApiService drinksService)
     {
         _display = display;
         _prompts = prompts;

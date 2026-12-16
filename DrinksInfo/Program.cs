@@ -16,7 +16,7 @@ var connectionStringBuilder = new SqliteConnectionStringBuilder()
 var dbInitializer = new DatabaseInitializer(connectionStringBuilder.ConnectionString);
 dbInitializer.Run();
 
-var drinksService = new DrinksService(client);
+var drinksService = new DrinksApiService(client);
 
 var favoriteDrinksDao = new FavoriteDrinksDao(connectionStringBuilder.ConnectionString);
 var favoriteDrinksService = new FavoriteDrinksService(favoriteDrinksDao);
