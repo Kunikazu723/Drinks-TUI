@@ -1,10 +1,6 @@
 ﻿using DrinksInfo.Services;
 using DrinksInfo.Services.ServiceDtos;
 using DrinksInfo.UI.InputOutput;
-using Spectre.Console;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace DrinksInfo.UI.Workflows;
 

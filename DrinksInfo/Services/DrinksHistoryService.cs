@@ -1,9 +1,6 @@
 ﻿using DrinksInfo.Daos;
 using DrinksInfo.Daos.Models;
 using DrinksInfo.Services.ServiceDtos;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace DrinksInfo.Services;
 

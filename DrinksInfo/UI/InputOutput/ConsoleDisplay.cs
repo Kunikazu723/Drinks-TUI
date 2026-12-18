@@ -1,5 +1,4 @@
-﻿using DrinksInfo.Daos.Models;
-using DrinksInfo.Services.ServiceDtos;
+﻿using DrinksInfo.Services.ServiceDtos;
 using Spectre.Console;
 
 namespace DrinksInfo.UI.InputOutput;

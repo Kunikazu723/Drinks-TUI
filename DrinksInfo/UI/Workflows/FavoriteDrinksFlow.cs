@@ -1,6 +1,4 @@
-﻿using DrinksInfo.Daos;
-using DrinksInfo.Daos.Models;
-using DrinksInfo.Services;
+﻿using DrinksInfo.Services;
 using DrinksInfo.Services.ServiceDtos;
 using DrinksInfo.UI.InputOutput;
 

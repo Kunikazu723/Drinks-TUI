@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace DrinksInfo.Services.ServiceDtos;
+﻿namespace DrinksInfo.Services.ServiceDtos;
 
 internal class DrinkViewsDto
 {
