@@ -20,7 +20,7 @@ internal class ConsolePrompts
         }
         return AnsiConsole.Prompt(
             new SelectionPrompt<T>()
-                .Title(promptTitle)
+                .Title($"[{Styles.Prompt.ToMarkup()}]"+promptTitle+"[/]")
                 .PageSize(20)
                 .EnableSearch()
                 .SearchPlaceholderText("Type to seach")
