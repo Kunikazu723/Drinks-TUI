@@ -53,7 +53,7 @@ internal class ConsoleDisplay
     {
         int itemsPerPage = 10;
         int currentPage = 1;
-        int totalPages = (int)Math.Ceiling((items.Count /(double) itemsPerPage));
+        int totalPages = (int)Math.Ceiling((items.Count / (double)itemsPerPage));
 
         var cursorPos = Console.GetCursorPosition();
         while (true)
@@ -88,7 +88,7 @@ internal class ConsoleDisplay
             }
         }
 
-        
-        
+
+
     }
 }
