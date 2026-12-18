@@ -21,7 +21,6 @@ internal class BrowseDrinksFlow
 
     internal async Task Run()
     {
-        Console.Clear();
         var categoryNames = await _drinksService.GetCategoriesNamesAsync();
         var categoryChoice = _prompts.SelectionPromptForItem(categoryNames, "Select category");
         if (categoryChoice is null)

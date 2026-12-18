@@ -32,5 +32,5 @@ var favoriteDrinksFlow = new FavoriteDrinksFlow(consoleDisplay, consolePrompts, 
 var previousDrinksFlow = new PreviousDrinksFlow(drinksHistoryService, consoleDisplay);
 var topDrinksFlow = new TopDrinksFlow(consoleDisplay, drinksHistoryService, consolePrompts, drinksApiService);
 
-var userInterface = new UserInterface(browseDrinksFlow, favoriteDrinksFlow, consolePrompts, previousDrinksFlow, topDrinksFlow);
+var userInterface = new UserInterface(browseDrinksFlow, favoriteDrinksFlow, consolePrompts, previousDrinksFlow, topDrinksFlow, consoleDisplay);
 await userInterface.Run();

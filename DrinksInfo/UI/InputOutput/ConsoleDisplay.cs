@@ -20,7 +20,17 @@ internal class ConsoleDisplay
         }
         AnsiConsole.MarkupLine($"[bold blue]Instructions:[/] \n\t{drink.Instructions}");
     }
-
+    internal void Banner(string text, Color color, bool clearConsole = true)
+    {
+        if (clearConsole)
+        {
+            Console.SetCursorPosition(0, 0);
+            Console.Clear();
+        }
+        AnsiConsole.Write(
+            new FigletText(text)
+            .Color(color));
+    }
     internal void Message(string message, Style style)
     {
         AnsiConsole.Write(new Text(message, style));
