@@ -72,7 +72,7 @@ internal class ConsoleDisplay
             Console.Write("\x1b[0J");
             AnsiConsole.Write(table);
 
-            Message("Use LEFT and RIGHT keys to navigate between Pages\nESC to leave", Styles.Hint);
+            Message("LEFT and RIGHT arrows to navigate between Pages\nESC to leave", Styles.Hint);
             var key = Console.ReadKey(intercept: true).Key;
             if (key == ConsoleKey.LeftArrow && currentPage > 1)
             {
