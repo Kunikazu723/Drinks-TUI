@@ -51,13 +51,44 @@ internal class ConsoleDisplay
 
     internal void DisplayHistoryTable(List<DrinksHistoryDto> items)
     {
-        var table = new Table()
-            .AddColumns("Drink Name", "Access Date")
-            .Title("Drinks History");
-        foreach (DrinksHistoryDto item in items)
+        int itemsPerPage = 10;
+        int currentPage = 1;
+        int totalPages = (int)Math.Ceiling((items.Count /(double) itemsPerPage));
+
+        var cursorPos = Console.GetCursorPosition();
+        while (true)
         {
-            table.AddRow(item.Drinkname, item.CreatedAt.ToString());
+            var table = new Table()
+                .AddColumns("Drink Name", "Access Date")
+                .Title("Drinks History");
+            IEnumerable<DrinksHistoryDto> paginatedItems = items
+                .Skip(itemsPerPage * (currentPage - 1))
+                .Take(itemsPerPage);
+            foreach (DrinksHistoryDto item in paginatedItems)
+            {
+                table.AddRow(item.Drinkname, item.CreatedAt.ToString());
+            }
+            Console.SetCursorPosition(cursorPos.Left, cursorPos.Top);
+            Console.Write("\x1b[0J");
+            AnsiConsole.Write(table);
+
+            Message("Use LEFT and RIGHT keys to navigate between Pages\nESC to leave", Styles.Hint);
+            var key = Console.ReadKey(intercept: true).Key;
+            if (key == ConsoleKey.LeftArrow && currentPage > 1)
+            {
+                currentPage--;
+            }
+            else if (key == ConsoleKey.RightArrow && currentPage < totalPages)
+            {
+                currentPage++;
+            }
+            else if (key == ConsoleKey.Escape)
+            {
+                return;
+            }
         }
-        AnsiConsole.Write(table);
+
+        
+        
     }
 }
