@@ -59,8 +59,8 @@ internal class ConsoleDisplay
         while (true)
         {
             var table = new Table()
-                .AddColumns("Drink Name", "Access Date")
-                .Title("Drinks History");
+                .AddColumns("Drink Name", "Access Date");
+
             IEnumerable<DrinksHistoryDto> paginatedItems = items
                 .Skip(itemsPerPage * (currentPage - 1))
                 .Take(itemsPerPage);
