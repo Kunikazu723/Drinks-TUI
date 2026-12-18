@@ -19,7 +19,7 @@ internal class BrowseDrinksFlow
         _favoriteDrinksService = favoriteDrinksService;
     }
 
-    internal async Task BrowseDrinks()
+    internal async Task Run()
     {
         Console.Clear();
         var categoryNames = await _drinksService.GetCategoriesNamesAsync();

@@ -31,16 +31,16 @@ internal class UserInterface
             switch (option)
             {
                 case MainMenuOptions.FavoriteDrinks:
-                    await _favoriteDrinksFlow.FavoriteDrinksAsync();
+                    await _favoriteDrinksFlow.Run();
                     break;
                 case MainMenuOptions.LookUpDrink:
-                    await _browseDrinksWorkflow.BrowseDrinks();
+                    await _browseDrinksWorkflow.Run();
                     break;
                 case MainMenuOptions.PopularDrinks:
                     await _topDrinksFlow.Run();
                     break;
                 case MainMenuOptions.PreviouslyViewedDrinks:
-                    _previousDrinksFlow.DrinksHistory();
+                    _previousDrinksFlow.Run();
                     break;
                 case MainMenuOptions.Exit:
                     return;

@@ -19,7 +19,7 @@ internal class PreviousDrinksFlow
         _display = display;
     }
 
-    internal void DrinksHistory()
+    internal void Run()
     {
         List<DrinksHistoryDto> drinksHistoryItems = _drinksHistoryService.GetAllItems();
         if (drinksHistoryItems.Count == 0)

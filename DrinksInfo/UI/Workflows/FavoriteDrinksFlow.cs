@@ -21,7 +21,7 @@ internal class FavoriteDrinksFlow
         _drinksService = drinksService;
     }
 
-    internal async Task FavoriteDrinksAsync()
+    internal async Task Run()
     {
         List<FavoriteDrinksDto> favoriteDrinks = _favoriteDrinksService.GetAllItems();
         if (favoriteDrinks.Count == 0)
